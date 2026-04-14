@@ -1,0 +1,192 @@
+# Agentic AI Value Calculator — Vercel Deployment Guide
+
+## 📁 Project Structure
+
+```
+agentic-ai-calculator/
+├── index.html
+├── package.json
+├── vite.config.js
+└── src/
+    ├── main.jsx
+    └── App.jsx        ← Copy from the calculator artifact
+```
+
+## Step 1: Create the project folder
+
+```bash
+mkdir agentic-ai-calculator
+cd agentic-ai-calculator
+mkdir src
+```
+
+## Step 2: Create these 4 files
+
+---
+
+### 📄 package.json
+
+```json
+{
+  "name": "agentic-ai-calculator",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "recharts": "^2.12.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.0",
+    "vite": "^5.4.0"
+  }
+}
+```
+
+---
+
+### 📄 vite.config.js
+
+```javascript
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+  build: {
+    outDir: 'dist'
+  }
+})
+```
+
+---
+
+### 📄 index.html (in root, NOT in src)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agentic AI Value Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { margin: 0; padding: 0; }
+      input[type="range"] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 4px; background: #334155; outline: none; }
+      input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #6366f1; cursor: pointer; }
+      input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #6366f1; cursor: pointer; border: none; }
+      select, input[type="number"] { outline: none; }
+      select:focus, input[type="number"]:focus { border-color: #6366f1 !important; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+---
+
+### 📄 src/main.jsx
+
+```jsx
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+)
+```
+
+---
+
+### 📄 src/App.jsx
+
+⚡ Copy the ENTIRE code from the "Agentic AI Value Calculator v2.0" artifact
+   in this conversation and paste it into this file.
+
+   The artifact starts with:
+   ```
+   import { useState, useMemo } from "react";
+   import { BarChart, Bar, XAxis, YAxis, ...
+   ```
+
+   And ends with:
+   ```
+   export default function App(){
+   ...
+   }
+   ```
+
+   Copy everything — that IS your App.jsx.
+
+---
+
+## Step 3: Install & Test Locally
+
+```bash
+npm install
+npm run dev
+```
+
+Opens at http://localhost:5173 — verify everything works.
+
+## Step 4: Push to GitHub
+
+```bash
+git init
+git add .
+git commit -m "Agentic AI Value Calculator v2.0"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/agentic-ai-calculator.git
+git push -u origin main
+```
+
+## Step 5: Deploy to Vercel
+
+### Option A: Via Vercel Dashboard (easiest)
+1. Go to https://vercel.com
+2. Sign in with GitHub
+3. Click "Add New Project"
+4. Import your `agentic-ai-calculator` repo
+5. Vercel auto-detects Vite — click "Deploy"
+6. Done! You get a URL like `agentic-ai-calculator.vercel.app`
+
+### Option B: Via CLI
+```bash
+npm i -g vercel
+vercel login
+vercel
+```
+Follow prompts. Done in 30 seconds.
+
+## Step 6: Custom Domain (optional)
+
+In Vercel dashboard → Settings → Domains → Add your custom domain.
+
+---
+
+## 🔧 Troubleshooting
+
+| Issue | Fix |
+|-------|-----|
+| Tailwind not working | Make sure the CDN script is in index.html |
+| Blank page | Check browser console for errors |
+| Recharts not rendering | Run `npm install recharts` again |
+| Build fails | Run `npm run build` locally first to catch errors |
+
+## 📦 Build Output
+
+After `npm run build`, the `dist/` folder contains your static site.
+You can also host this folder on Netlify, AWS S3, or any static host.
